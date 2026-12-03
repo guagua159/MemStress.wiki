@@ -14,6 +14,7 @@ Depth documentation, looked up on demand. The README covers "what it is, how to 
 | [FAQ](FAQ-en.md) | Task Manager shows a few dozen MB? CPU at 50%? The three report states? Log cleanup? |
 | [Command line](CLI-en.md) | Every self-test flag, CI integration, log formats |
 | [Large pages](LargePages-en.md) | What large pages are, how to enable them, what they buy you |
+| [Contributing](参与开发.md) | Environment setup, code layout, the verification checklist, adding a new pattern |
 
 ## Three rules (what this project does and does not do)
 
