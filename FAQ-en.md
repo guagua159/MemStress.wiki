@@ -33,16 +33,6 @@ This is a **memory-bandwidth-bound** workload, not a compute-bound one.
 
 If you want the CPU loaded hard enough to hear the fan, run the y-cruncher cross-check — that one is genuinely compute-heavy.
 
-## Large pages
-
-Memory allocated in 2 MB units instead of the default 4 KB.
-
-**Benefit**: far fewer TLB (translation lookaside buffer) entries, so address translation costs less and the same TLB covers a larger address space.
-
-**How to enable**: see [Large pages](LargePages-en.md).
-
-**Without them**: the tool falls back to 4 KB pages automatically, coverage drops slightly, and both the UI and the report say which one was used. It never degrades silently.
-
 ## The report's pass / fail / not-tested states
 
 - **Pass**: the run completed, byte-level verification found zero errors, and the WHEA event log was readable with no records.
