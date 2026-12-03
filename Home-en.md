@@ -8,6 +8,7 @@ Depth documentation, looked up on demand. The README covers "what it is, how to 
 
 | Page | Contents |
 |---|---|
+| [Usage guide](Usage-en.md) | The full guide: prerequisites, step-by-step operation, how to use each feature |
 | [Tuning timings](Tuning-en.md) | The four-step workflow while overclocking, and how to read the error distribution |
 | [Test patterns](Patterns-en.md) | What each of the 8 fault models stresses, which real fault model it maps to, and why it is built that way |
 | [FAQ](FAQ-en.md) | Task Manager shows a few dozen MB? CPU at 50%? The three report states? Log cleanup? |
