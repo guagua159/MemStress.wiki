@@ -1,5 +1,7 @@
 # Command line
 
+**中文**: https://github.com/guagua159/MemStress/wiki/命令行
+
 ## Self-test flags
 
 For verifying that the program itself works. Exit code `0` means pass, `2` means fail.

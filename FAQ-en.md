@@ -1,5 +1,7 @@
 # FAQ
 
+**中文**: https://github.com/guagua159/MemStress/wiki/常见疑问
+
 ## Task Manager shows only a few dozen MB of memory
 
 The tool prefers large pages (2 MB), and **large pages are not counted in the process working set** — which is exactly what Task Manager's "Memory" column reads.

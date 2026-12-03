@@ -1,5 +1,7 @@
 # Test patterns
 
+**中文**: https://github.com/guagua159/MemStress/wiki/测试模式
+
 8 fault models, each stressing something different. Algorithm correctness follows the [MemTest86 official algorithm description](https://www.memtest86.com/tech_memtest-algoritm.html).
 
 ## Quick reference

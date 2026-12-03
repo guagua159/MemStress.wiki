@@ -1,5 +1,7 @@
 # Large pages
 
+**中文**: https://github.com/guagua159/MemStress/wiki/大页
+
 ## What they are
 
 The operating system allocates physical memory in **2 MB** units instead of the default 4 KB.

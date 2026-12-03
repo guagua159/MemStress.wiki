@@ -1,5 +1,7 @@
 # Tuning timings
 
+**中文**: https://github.com/guagua159/MemStress/wiki/调时序
+
 How to use MemStress while overclocking memory. Applies after changing XMP/EXPO, DDR4/DDR5 timings, DRAM voltage or SoC voltage.
 
 ## The four-step workflow

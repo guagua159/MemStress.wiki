@@ -1,8 +1,8 @@
 # MemStress Wiki (English)
 
-Depth documentation, looked up on demand. The README covers "what it is, how to start, how to read the result"; this wiki covers the details.
+**中文**: https://github.com/guagua159/MemStress/wiki/Home
 
-**中文版**：https://github.com/guagua159/MemStress/wiki/Home
+Depth documentation, looked up on demand. The README covers "what it is, how to start, how to read the result"; this wiki covers the details.
 
 ## Pages
 
