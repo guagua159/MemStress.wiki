@@ -1,0 +1,38 @@
+# MemStress Wiki (English)
+
+Depth documentation, looked up on demand. The README covers "what it is, how to start, how to read the result"; this wiki covers the details.
+
+**中文版**：https://github.com/guagua159/MemStress/wiki/Home
+
+## Pages
+
+| Page | Contents |
+|---|---|
+| [Tuning timings](Tuning-en.md) | The four-step workflow while overclocking, and how to read the error distribution |
+| [Test patterns](Patterns-en.md) | What each of the 8 fault models stresses, which real fault model it maps to, and why it is built that way |
+| [FAQ](FAQ-en.md) | Task Manager shows a few dozen MB? CPU at 50%? The three report states? Log cleanup? |
+| [Command line](CLI-en.md) | Every self-test flag, CI integration, log formats |
+| [Large pages](LargePages-en.md) | What large pages are, how to enable them, what they buy you |
+
+## Three rules (what this project does and does not do)
+
+1. **No third-party binaries are downloaded.** External tools (y-cruncher and friends) are placed by the user in `tools\<id>\`; the program only discovers and invokes them.
+2. **If it cannot be measured, say so.** An unreadable event log is written as "not monitored", never as "no events"; an aborted test never gets a "pass".
+3. **Performance is detection power.** No locks, no logging, no allocation in the stress hot path. Throughput is not the goal in itself — trading throughput for coverage is allowed, but the trade-off must be stated.
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| **Pattern** | One fault model, i.e. one way of stimulating the memory. There are 8 — see [Test patterns](Patterns-en.md) |
+| **Block** | A contiguous chunk of allocated memory, roughly 128 MiB. The number of blocks decides how many workers can run in parallel |
+| **Slice** | The length read/written at a time within a block, default 4× the smallest L3. Slicing exists to make the read-back bypass the cache |
+| **Large page** | Physical memory allocated in 2 MB units rather than 4 KB — see [Large pages](LargePages-en.md) |
+| **Settle** | The idle period in the Retention pattern: write, leave the memory alone, then read it back |
+| **WHEA** | Windows Hardware Error Architecture — hardware-level memory errors that were detected and corrected |
+| **Cross-check** | Running an external tool (y-cruncher) to cover what pure memory verification cannot reach |
+
+## Feedback
+
+- Problems: open an [Issue](https://github.com/guagua159/MemStress/issues)
+- Discussion: [Discussions](https://github.com/guagua159/MemStress/discussions)
