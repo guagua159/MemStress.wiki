@@ -34,7 +34,7 @@ The output should include `Microsoft.WindowsDesktop.App 10.x.x`.
 
 1. Extract to any directory (do not double-click it inside the archive)
 2. Double-click `MemStress.exe`
-3. Pick a profile (default "Standard"), adjust the memory percentage (default 85% of available memory)
+3. Pick a profile (default "Quick"), adjust the memory percentage (default 85% of available memory)
 4. Click "Start Test"
 
 Running as administrator is recommended: that is what enables large pages (2 MB), which improves coverage. Running without elevation falls back to 4 KB pages automatically, and both the UI and the report state which one was used.
@@ -44,6 +44,8 @@ For the full steps to enable large pages, see [Large pages](LargePages-en.md).
 ## Things that save you time
 
 **Your parameters are remembered.** Passes, duration, thread count, chunk size, error limit, profile and memory percentage all survive a restart. Change whatever you like; it saves as you go.
+
+**Test patterns can be ticked individually.** The profile is just a shortcut: "Quick" ticks 3 patterns, "Thorough" ticks all 8. Every checkbox below can be changed on its own — once you do, the profile switches to "Custom" automatically, so what the interface shows is always what will actually run. Your selection is remembered too.
 
 **You do not have to fill in the chunk size.** The program works it out from your memory, core count and cache size, and shows its reasoning underneath. It is labelled "Auto" or "Manual" next to the field; if you set one by hand, click "Back to auto" to hand it back.
 

@@ -27,7 +27,7 @@ Read the error table in the report (both `errors.csv` and `report.md` have it).
 
 ### 3. Confirm
 
-Set "Stop after N errors" back to 0, pick the "Deep" or "Thorough" profile, and let it run for a few hours.
+Set "Stop after N errors" back to 0, pick the "Thorough" profile, and let it run for a few hours.
 
 Re-run after every parameter change.
 
@@ -39,15 +39,17 @@ Pure memory verification cannot reach CPU-side or some controller behaviour; y-c
 
 ## Which patterns each profile covers
 
+Profiles are just shortcuts — every pattern below can be ticked on its own.
+
 | Profile | Patterns | Covers |
 |---|---|---|
-| Quick Check | 2 | moving inversion, address-as-data |
-| Standard | 4 | adds random fill, block copy |
-| Deep | 6 | adds walking ones, checkerboard |
-| Thorough | 7 | adds modulo-X (~4x slower) |
-| — | 8 | "Retention test" must be ticked and run on its own |
+| Quick | 3 | moving inversion, address-as-data, random fill |
+| Thorough | 8 | everything (including modulo-X and retention) |
+| Custom | yours | whatever you tick |
 
-**Why "Retention test" is not in a profile**: it needs several minutes of idle time, so putting it in a profile would make every ordinary test start with a five-minute wait.
+Once you change the ticks, the profile switches to "Custom" automatically — so what the interface shows is always what will actually run.
+
+**Treat "Retention test" specially**: it writes the data, then idles for several minutes (300 seconds by default) before reading it back, which noticeably slows a run that includes other patterns. It is the only way to catch insufficient refresh / weak retention, but you do not need it every day.
 
 What each pattern stresses: see [Test patterns](Patterns-en.md).
 
