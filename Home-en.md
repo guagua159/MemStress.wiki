@@ -17,7 +17,7 @@ Depth documentation, looked up on demand. The README covers "what it is, how to 
 
 ## Three rules (what this project does and does not do)
 
-1. **No third-party binaries are downloaded.** External tools (y-cruncher and friends) are placed by the user in `tools\<id>\`; the program only discovers and invokes them.
+1. **No third-party binaries are downloaded.** External tools (y-cruncher and friends) are placed by the user in `tools\<id>\`; the program only discovers and invokes them. If third-party binary files are genuinely needed (kernel drivers, toolchains and the like), the maintainer's agreement comes first. NuGet packages are not covered by this — see [Contributing](参与开发.md) for the dependency policy.
 2. **If it cannot be measured, say so.** An unreadable event log is written as "not monitored", never as "no events"; an aborted test never gets a "pass".
 3. **Performance is detection power.** No locks, no logging, no allocation in the stress hot path. Throughput is not the goal in itself — trading throughput for coverage is allowed, but the trade-off must be stated.
 
