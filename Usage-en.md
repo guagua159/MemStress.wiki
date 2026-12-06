@@ -34,24 +34,20 @@ The output should include `Microsoft.WindowsDesktop.App 10.x.x`.
 
 1. Extract to any directory (do not double-click it inside the archive)
 2. Double-click `MemStress.exe`
-3. Pick a profile (default "Quick"), adjust the memory percentage (default 85% of available memory)
+3. Pick a profile (default "Quick"), set the run time (whole minutes)
 4. Click "Start Test"
 
-Running as administrator is recommended: that is what enables large pages (2 MB), which improves coverage. Running without elevation falls back to 4 KB pages automatically, and both the UI and the report state which one was used.
-
-For the full steps to enable large pages, see [Large pages](LargePages-en.md).
+**No administrator rights required** — just double-click and run.
 
 ## Things that save you time
 
-**Your parameters are remembered.** Passes, duration, thread count, chunk size, error limit, profile and memory percentage all survive a restart. Change whatever you like; it saves as you go.
+**Your parameters are remembered.** Duration, thread count, chunk size, error limit, profile and the ticked patterns all survive a restart. Change whatever you like; it saves as you go.
 
 **Test patterns can be ticked individually.** The profile is just a shortcut: "Quick" ticks 3 patterns, "Thorough" ticks all 8. Every checkbox below can be changed on its own — once you do, the profile switches to "Custom" automatically, so what the interface shows is always what will actually run. Your selection is remembered too.
 
 **You do not have to fill in the chunk size.** The program works it out from your memory, core count and cache size, and shows its reasoning underneath. It is labelled "Auto" or "Manual" next to the field; if you set one by hand, click "Back to auto" to hand it back.
 
-**Passes and duration take only one.** Fill one and the other greys out. Press Enter to apply (or click elsewhere). To switch, set the current one to 0 and press Enter.
-
-Mistypes are fine: type letters into the passes field and the program puts the number back and tells you below the field.
+**Duration is entered in whole minutes.** Mistypes are fine: type letters into the field and the program puts the number back and tells you below the field.
 
 **You can set "stop after N errors".** 1 stops on the first error, which is useful for a quick answer on whether a setting is viable. 0 runs to the end.
 

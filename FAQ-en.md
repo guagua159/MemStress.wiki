@@ -2,20 +2,23 @@
 
 **中文**: https://github.com/guagua159/MemStress/wiki/常见疑问
 
-## Task Manager shows only a few dozen MB of memory
+## What Task Manager shows for memory
 
-The tool prefers large pages (2 MB), and **large pages are not counted in the process working set** — which is exactly what Task Manager's "Memory" column reads.
+The tool allocates with 4 KB pages, and **that memory is counted in the process working set** — so Task Manager's "Memory" column shows the real usage.
 
-Measured comparison (with about 2.4 GiB allocated):
+Measured (with about 7.4 GiB allocated):
 
 | Task Manager column | Shows |
 |---|---|
-| Memory (working set) | roughly 54 MB |
-| Commit size (private bytes) | roughly 2400 MB ← this one reflects the real allocation |
-
-To see the real figure, add the **Commit size** column in Task Manager, or watch the overall memory graph on the Performance tab.
+| Memory (working set) | roughly 7479 MiB ← the actual allocation |
+| Commit size (private bytes) | roughly 7454 MiB |
 
 The tool's own "System" card and the report state the actual allocation, so you can compare.
+
+> Earlier versions allocated with large pages (2 MB), which are *not* counted in the working set —
+> the reported figure was then far below the real allocation (54 MB shown for 2.4 GiB allocated),
+> which made it look like the tool was not using memory. Large pages were removed in 2026-12,
+> so that discrepancy no longer exists.
 
 ## CPU sits at 50% and the fan does not spin up
 
@@ -68,13 +71,20 @@ Anything beyond that is **removed oldest first, and cannot be recovered**. `logs
 
 Back up the `logs` folder first if you want to keep the history.
 
-## "Passes" and "Duration" — only one can be filled
+## How the duration is entered
 
-The engine's rule is that **the duration is ignored when passes > 0**. The UI makes that explicit: fill one and the other greys out and shows 0.
+The engine has a single time dimension — **duration** (the "passes" setting was removed in 1.14).
+The test runs for that long and then ends naturally. The UI field takes **whole minutes**;
+the command line always uses **seconds** (`--seconds`).
 
 - **Nothing happens while you are typing** — you can clear and retype freely; it takes effect on **Enter** or when focus leaves.
-- **To hand control to the other field**: set the current one to **0** and press Enter.
-- Two fields both showing numbers while only one is in effect is the easiest thing to misread. That cannot happen here.
+- **Mistypes are fine**: type letters and the program puts the number back and tells you below the field.
+
+## Is the memory usage fixed
+
+Yes. There is no memory-percentage slider — the tool always allocates **75% of physical memory**
+(that ratio was measured not to trigger paging, balancing coverage against efficiency).
+The command line can still adjust it with `--percent`.
 
 ## A few numbers on the UI
 

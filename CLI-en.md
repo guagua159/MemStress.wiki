@@ -33,6 +33,9 @@ MemStress.exe --chunksizingtest
 
 # The chunk size contract
 MemStress.exe --arena-guard
+
+# The language-pack guard (duplicate keys / matching zh-en key sets)
+MemStress.exe --langpacktest
 ```
 
 `--selftest` output is fixed Chinese, so scripts can grep for assertions.
@@ -43,17 +46,20 @@ MemStress.exe --arena-guard
 --seconds N           run time in seconds (default 8)
 --percent P           memory fraction 0.01–0.95 (default 0.85)
 --chunk N             chunk size in MiB (default 256)
---passes N            number of passes; >0 makes --seconds irrelevant
---profile NAME        quick | standard | deep | thorough
+--profile NAME        quick | thorough | custom
 --pattern NAME        run a single pattern (see the test patterns page)
+--patterns A,B,C      which patterns to run in custom mode (--profile custom),
+                       comma separated. Giving none is an error and exits —
+                       it no longer silently runs all of them.
 --inject-fault NAME   fault type to inject (ByteFlip / StuckAt / BitFlip / BusLane /
-                       AddressAlias / Intermittent / RowStripe / Burst)
+                       AddressAlias / Coupling / RowStripe / Burst / Intermittent)
 --inject-error        deliberately inject an error (with --selftest)
---no-large-pages      force 4 KB pages, to compare the effect of large pages
 --retention-seconds N settle time for the retention test (default 300, range 180–3600)
 --stop-on-errors N    stop once N errors have accumulated; 0 = never (default)
---report PATH         report output path (default: report.md in the session folder)
+--stop-on-first-error with --inject-error: stop at the first error (used by the
+                       matrix; --seconds becomes an upper bound)
 --skip-sysinfo        skip machine-info collection (faster in CI)
+--report PATH         report output path (default: report.md in the session folder)
 --help                show the full usage text
 ```
 

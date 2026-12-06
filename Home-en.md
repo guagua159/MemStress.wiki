@@ -11,9 +11,8 @@ Depth documentation, looked up on demand. The README covers "what it is, how to 
 | [Usage guide](Usage-en.md) | The full guide: prerequisites, step-by-step operation, how to use each feature |
 | [Tuning timings](Tuning-en.md) | The four-step workflow while overclocking, and how to read the error distribution |
 | [Test patterns](Patterns-en.md) | What each of the 8 fault models stresses, which real fault model it maps to, and why it is built that way |
-| [FAQ](FAQ-en.md) | Task Manager shows a few dozen MB? CPU at 50%? The three report states? Log cleanup? |
+| [FAQ](FAQ-en.md) | What Task Manager shows for memory? CPU at 50%? The three report states? Log cleanup? |
 | [Command line](CLI-en.md) | Every self-test flag, CI integration, log formats |
-| [Large pages](LargePages-en.md) | What large pages are, how to enable them, what they buy you |
 | [Contributing](参与开发.md) | Environment setup, code layout, the verification checklist, adding a new pattern |
 
 ## Three rules (what this project does and does not do)
@@ -29,7 +28,6 @@ Depth documentation, looked up on demand. The README covers "what it is, how to 
 | **Pattern** | One fault model, i.e. one way of stimulating the memory. There are 8 — see [Test patterns](Patterns-en.md) |
 | **Block** | A contiguous chunk of allocated memory, roughly 128 MiB. The number of blocks decides how many workers can run in parallel |
 | **Slice** | The length read/written at a time within a block, default 4× the smallest L3. Slicing exists to make the read-back bypass the cache |
-| **Large page** | Physical memory allocated in 2 MB units rather than 4 KB — see [Large pages](LargePages-en.md) |
 | **Settle** | The idle period in the Retention pattern: write, leave the memory alone, then read it back |
 | **WHEA** | Windows Hardware Error Architecture — hardware-level memory errors that were detected and corrected |
 | **Cross-check** | Running an external tool (y-cruncher) to cover what pure memory verification cannot reach |
